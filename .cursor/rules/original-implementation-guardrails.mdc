@@ -1,0 +1,32 @@
+---
+description: Enforces writing original code from specs and high-level learning only—no copying or close paraphrase from reference repositories (including this one). Use for greenfield tools, separate products, or any task where the codebase must remain independent of a reference implementation.
+alwaysApply: false
+---
+
+# Original implementation only (reference = learn, never copy)
+
+These guardrails apply when the goal is a **separate, original product**: you may **learn concepts** from a reference codebase (including this monorepo), but **all shipped code, UI, and assets must be yours**.
+
+## Non-negotiables
+
+1. **Do not copy or export** source from a reference repo into the new project (no paste, no file-level duplication, no “rename variables only” refactors of reference code).
+2. **Do not closely paraphrase** non-trivial blocks: if a chunk of logic, comments, docstrings, error messages, or test data reads like the reference, rewrite from your own design.
+3. **Do not mirror** unusual reference-only structure (same module tree, same rare API surface, same sequence of helpers) unless driven by an **external spec** (e.g. a wire format or platform API you must interoperate with).
+4. **Own product identity**: distinct naming, architecture, UI layout, typography, color system, and copy. Do not reproduce distinctive UX sequences from the reference unless they are generic industry patterns.
+5. **Implement from a written spec** for your product (behavior, inputs/outputs, constraints). The spec should be **derivable from requirements**, not transcribed from reference file order.
+
+## Allowed
+
+- **Ideas and facts**: algorithms in the abstract, performance tradeoffs, security considerations, “what problem does this solve,” protocol semantics documented in public specs.
+- **Interoperability**: matching a **published** API, file format, or protocol **as documented** (not by transcribing reference variable names or internal layout).
+- **Dependencies**: use **normal libraries** under licenses acceptable for your product; do not bundle slices of the reference app as “library-ized” copies of its bespoke code.
+
+## Agent behavior
+
+- When generating code for the greenfield project, **do not** pull in snippets from open reference files in the same edit unless the user explicitly asked for a **side-by-side comparison**—and even then, **do not** merge comparison text into shipping code.
+- Prefer **new names**, **new module boundaries**, and **new tests** that assert **your spec**, not byte-for-byte compatibility with the reference unless required by an external standard.
+- If unsure whether something is too similar, **redesign** (different data flow, different types, different decomposition) rather than tweaking surface details.
+
+## Optional: enforce on every chat
+
+In a **dedicated greenfield repository**, you may set `alwaysApply: true` in the frontmatter of a copy of this rule so every conversation inherits these guardrails.
